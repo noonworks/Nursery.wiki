@@ -1,7 +1,10 @@
-# Nurseryの翻訳
+# 翻訳について
+
+（開発者・翻訳者向けの情報です。）
 
 
-## gettext
+
+## 1. gettext
 
 Nurseryは[NGettext](https://github.com/neris/NGettext)を使用しています。これは[Gnu gettext](https://www.gnu.org/software/gettext/)のC#向け実装です。
 
@@ -14,15 +17,20 @@ locale\(CULTURE)\LC_MESSAGES
 ファイル名は`locale\ja_JP\LC_MESSAGES`を参考にしてください。
 
 
-## より詳しい解説
 
-### Poeditのインストール
+## 2. より詳しい解説
 
-poファイルを編集するためのツールとして、[Poedit](https://poedit.net/)をインストールします。無償版でかまいません。
+ここでは、日本語（`ja_JP`）の翻訳ファイルを差し替える手順を解説します。
 
-（その他のエディタを使用してもかまいません。）
+### 2-1. Poeditのインストール
 
-### poファイルの編集
+poファイルを編集するためのツールとして、[Poedit](https://poedit.net/)をインストールします。無償版でかまいません。（その他のエディタを使用してもかまいません。）
+
+### 2-2. poファイルのダウンロード
+
+poファイルは[Nurseryのソースコード](https://github.com/noonworks/Nursery)の`locale`ディレクトリにあります。cloneするかzipをダウンロードして解凍してください。
+
+### 2-3. poファイルの編集
 
 1. `BasicPlugins.ja_JP.po`をダブルクリックして開きます。
 2. 英語と日本語の対応表が表示されます。
@@ -35,13 +43,14 @@ poファイルを編集するためのツールとして、[Poedit](https://poed
 5. 「翻訳者への注記」が「Bot Message」で始まる項目を選択し、最下部の「翻訳」を編集します。
 6. 編集し終わったら「保存」ボタンをクリックします。
 
-### moファイルのコピー
+### 2-4. moファイルのコピー
 
-1. `locale\(CULTURE)\LC_MESSAGES`内にある`BasicPlugins.mo`の名前を`BasicPlugins.mo.bak`などに変更します。
+1. `locale\ja_JP\LC_MESSAGES`内にある`BasicPlugins.mo`の名前を`BasicPlugins.mo.bak`などに変更します。
 2. `BasicPlugins.ja_JP.po`と同じフォルダに`BasicPlugins.ja_JP.mo`が生成されているのを確認します。
 3. `BasicPlugins.ja_JP.mo`の名前を`BasicPlugins.mo`に変更します。
-4. 新しい`BasicPlugins.mo`を`locale\(CULTURE)\LC_MESSAGES`にコピーします。
+4. 新しい`BasicPlugins.mo`を`locale\ja_JP\LC_MESSAGES`にコピーします。
 5. Nursery.exeの次回起動時から、設定が反映されます。
 
-同様にして、`SoundEffectPlugin.mo`と`SoundEffectPlugin.mo`も差し替えます。
-（`Nursery.mo`にはBot Messageの項目はありません。）
+### 2-5. 他のファイルについて
+
+同様にして、他のmoファイルも差し替えます。ただし、`Nursery.mo`にはBot Messageの項目がないので、変更しなくてもかまいません。
