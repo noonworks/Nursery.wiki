@@ -5,8 +5,10 @@
 * [インストール](install_ja)
 * [基本的な使い方](usage_ja)
 * [プラグインの詳細](plugins_ja)
-  * 標準プラグイン
+  * [標準プラグイン](basicplugins_ja)
   * [SoundEffectプラグイン](soundeffect_ja)
   * UserDefinedFilterプラグイン
 * [翻訳について](locale_ja)
-* ソースからのビルド
+* 開発者向け情報
+  * ソースからのビルド
+  * プラグイン制作
