@@ -9,6 +9,4 @@
 * [翻訳について](locale_ja)
 * [開発者向け情報](develop_ja)
   * [ソースからのビルド](build_ja)
-  * プラグイン制作
-
-（現在執筆中です。）
+  * [プラグイン制作](develop_plugin_ja)

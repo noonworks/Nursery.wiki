@@ -76,4 +76,4 @@ plugins
   * [標準プラグイン](basicplugins_ja)
   * [SoundEffectプラグイン](soundeffect_ja)
   * [UserDefinedFilterプラグイン](userdefinedfilter_ja)
-* プラグインの自作方法については開発者向けドキュメントを参照してください。（執筆中）
+* プラグインの自作方法については[開発者向け情報](develop_ja)を参照してください。
