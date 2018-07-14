@@ -395,7 +395,7 @@ public class ReplaceResult {
 
 // Botの情報
 public interface IBot {
-    string Username { get; } // Botの名前。
+    string Username { get; } // Botのユーザーネーム
 }
 
 // Discordに投稿されたメッセージ

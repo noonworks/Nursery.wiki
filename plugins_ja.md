@@ -72,8 +72,8 @@ plugins
 
 ## 4. 各プラグインの詳細
 
-* 標準でインストールされているプラグインの詳細は各プラグインのページを参照してください。（執筆中）
+* 標準でインストールされているプラグインの詳細は各プラグインのページを参照してください。
   * [標準プラグイン](basicplugins_ja)
   * [SoundEffectプラグイン](soundeffect_ja)
-  * UserDefinedFilterプラグイン
+  * [UserDefinedFilterプラグイン](userdefinedfilter_ja)
 * プラグインの自作方法については開発者向けドキュメントを参照してください。（執筆中）
