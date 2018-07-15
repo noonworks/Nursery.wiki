@@ -368,16 +368,18 @@ function function_name(obj) {
 }
 ```
 
-* 関数は、JSArgument型の引数1つを受け取り、ReplaceResult型の結果を返します。
+* 関数は、IJSArgument型の引数1つを受け取り、ReplaceResult型の結果を返します。
 * nullを返すと「マッチしなかった」扱いとなります。
 
 ```cs
-// 引数の型
-public class JSArgument {
-    public IBot Bot; // Botの情報
-    public IMessage Message; // メッセージの情報
-    public IUser Author; // メッセージ投稿者の情報
-    public string[] MentionedUsers; // このメッセージでメンションされているユーザーのIDの配列
+// 引数
+public interface IJSArgument {
+    IBot Bot { get; } // Botの情報
+    IMessage Message { get; } // メッセージの情報
+    IJSArgumentUser Author { get; } // 投稿者の情報
+    string[] MentionedUsers { get; } // このメッセージでメンションされているユーザーのIDの配列
+    string GuildId { get; } // ギルド（サーバー）のID
+    string ChannelId { get; } // テキストチャンネルのID
 }
 
 // 戻り値の型
@@ -395,7 +397,10 @@ public class ReplaceResult {
 
 // Botの情報
 public interface IBot {
+    string IdString { get; } // BotのID
+    string Nickname { get; } // Botのニックネーム
     string Username { get; } // Botのユーザーネーム
+    string[] RoleIdStrings { get; } // Botが所属している役割のIDの配列
 }
 
 // Discordに投稿されたメッセージ
