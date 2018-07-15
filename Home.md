@@ -1,6 +1,7 @@
 # Nursery wiki
 
 * [インストール](install_ja)
+  * [バージョンアップ](update_ja)
 * [基本的な使い方](usage_ja)
 * [プラグインの詳細](plugins_ja)
   * [標準プラグイン](basicplugins_ja)
