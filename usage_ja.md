@@ -84,6 +84,17 @@ botがDiscordにログインすると、Discordのアプリ上でbotが「Nurser
 5. Nurseryを起動します。
 
 
+### 2-6. 「System.MissingMethodException: メソッドが見つかりません」
+
+![](img/error_dotnetframework.png)
+
+.NET Framework 4.6.1（もしくは互換性のあるバージョン）がインストールされていない可能性があります。（Windows 7の場合、標準ではインストールされていません。）
+
+以下の記事などを参考に、.NET Framework（記事執筆時点での最新版は`4.7.2`）をインストールしてください。
+
+* [Windows 7 SP1 と Windows Server 2008 R2 に .NET Framework をインストールする](https://docs.microsoft.com/ja-jp/dotnet/framework/install/on-windows-7)
+
+
 
 ## 3. 呼び出し・退室
 
