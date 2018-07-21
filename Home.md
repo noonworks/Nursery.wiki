@@ -1,5 +1,6 @@
 # Nursery wiki
 
+* [はじめに](README_ja)
 * [インストール](install_ja)
   * [バージョンアップ](update_ja)
 * [基本的な使い方](usage_ja)
