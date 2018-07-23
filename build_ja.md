@@ -29,6 +29,7 @@
 * Discord.Net.Commands.dll ～ Discord.Net.WebSocket.dll : [Discord.Net 1.0.2](https://github.com/RogueException/Discord.Net/tree/1.0.2)をターゲット .NET Framework 4.6.1 用に修正してビルドしたバイナリ
 * System.Collections.Immutable.dll : Discord.Net.Commands.dllの依存ファイル
 * System.Interactive.Async.dll : Discord.Net.Commands.dllの依存ファイル
+* [WebSocket4Net.dll](https://github.com/kerryjiang/WebSocket4Net) : Discord.Net.Providers.WS4Net.dllの依存ファイル
 * Newtonsoft.Json.dll : [Newtonsoft.Json master 6f8f0da](https://github.com/JamesNK/Newtonsoft.Json/commit/6f8f0dad8bcf304820d73507f36c565b56340647)をターゲット .NET Framework 4.6.1 でビルドしたバイナリ
 
 
