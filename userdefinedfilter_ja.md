@@ -189,45 +189,11 @@ function function_name(obj) {
 }
 ```
 
-* 関数は、IJSArgument型の引数1つを受け取り、String型の結果を返します。
+* 関数は、`IJSArgument`型の引数1つを受け取り、String型の結果を返します。
 * nullを返すと「マッチしなかった」扱いとなります。
+* `IJSArgument`型およびそのメンバの型については[JavaScriptから使用可能なインターフェース](js_interfaces_ja)を参照してください。
 
-```cs
-// 引数
-public interface IJSArgument {
-    IBot Bot { get; } // Botの情報
-    IMessage Message { get; } // メッセージの情報
-    IJSArgumentUser Author { get; } // 投稿者の情報
-    string[] MentionedUsers { get; } // このメッセージでメンションされているユーザーのIDの配列
-    string GuildId { get; } // ギルド（サーバー）のID
-    string ChannelId { get; } // テキストチャンネルのID
-}
-
-// Botの情報
-public interface IBot {
-    string IdString { get; } // BotのID
-    string Nickname { get; } // Botのニックネーム
-    string Username { get; } // Botのユーザーネーム
-    string[] RoleIdStrings { get; } // Botが所属している役割のIDの配列
-}
-
-// Discordに投稿されたメッセージ
-public interface IMessage {
-    Discord.WebSocket.SocketMessage Original { get; } // Discord.Netの型。元のメッセージ。
-    string Content { get; set; } // メッセージ文字列。他のプラグインで変換されている可能性がある。
-    List<string> AppliedPlugins { get; } // 今までにこのメッセージに適用されたプラグインの一覧。
-}
-
-// ユーザーの情報
-public interface IUser {
-    string Id { get; } // ID
-    string Nickname { get; } // ニックネーム
-    string Username { get; } // ユーザーネーム
-    string[] RoleIds { get; } // 所属している役割のIDの配列
-}
-```
-
-* JavaScript関数の例
+#### JavaScript関数の例
 
 ```js
 // 田中さんと山田さんに対する「寝なさい」「寝ろ」といった文章を含むメッセージを、ロボットの声で再生するよう変換する関数
