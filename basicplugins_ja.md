@@ -345,6 +345,58 @@ URLを読み上げ用に短く変換するフィルタ・プラグインです�
 
 
 
+## `WelcomeScheduler`プラグイン
+
+ボイスチャンネルへのユーザーの入室・退室を感知し、メッセージを表示するスケジューラ・プラグインです。
+
+### 設定ファイル
+
+`Nursery.BasicPlugins.WelcomeScheduler.json`に設定を記述します。
+
+```json
+{
+  "use_welcome": true,
+  "default_welcome": "",
+  "use_bye": true,
+  "default_bye": "",
+  "send_to_type": "default",
+  "send_to": [],
+  "id_text_pairs": []
+}
+```
+
+* `use_welcome` : 入室時にメッセージを送信するかを`true`か`false`で指定します。デフォルトは`true`です。
+* `default_welcome` : 入室時メッセージを指定します。空の場合、システムのデフォルトメッセージが使用されます。デフォルトは空です。メッセージの特殊書式については[特殊書式](expressions_ja)を参照してください。
+* `use_bye` : 退室時にメッセージを送信するかを`true`か`false`で指定します。デフォルトは`true`です。
+* `default_bye` : 退室時メッセージを指定します。空の場合、システムのデフォルトメッセージが使用されます。デフォルトは空です。メッセージの特殊書式については[特殊書式](expressions_ja)を参照してください。
+* `send_to_type` : メッセージ送信先のテキストチャンネルを指定します。ただし、複数のテキストチャンネルにメッセージを送信するよう指定した場合でも、読み上げが行われるのは1つだけです。使用できる値は以下の通りです。
+  * `"default"` : 既定のテキストチャンネル（デフォルト）
+  * `"all"` : `AddTextChannelCommand`プラグインで追加されたテキストチャンネルも含むすべてのテキストチャンネル
+  * `"channels"` : `send_to`で指定されたテキストチャンネル
+* `send_to` : メッセージ送信先のテキストチャンネルのIDを、文字列の配列で指定します。`send_to_type`に`channels`を指定した場合にのみ使用されます。デフォルトは空です。
+* `id_text_pairs` : 後述のユーザーメッセージ設定を配列で指定します。
+
+### ユーザーメッセージ設定
+
+* 入退室したユーザーごとに異なる入退室メッセージを使用する場合に設定します。
+* `Nursery.BasicPlugins.WelcomeScheduler.json`の`id_text_pairs`に配列で指定します。
+* もしくは、プラグインのdllと同じフォルダ（標準では`plugins`フォルダ）の中に`Nursery.BasicPlugins.WelcomeScheduler`というフォルダを作り、その中に任意のJSONファイルとして保存します。（例：`plugins\Nursery.BasicPlugins.WelcomeScheduler\tanaka.json`）
+* `Nursery.BasicPlugins.WelcomeScheduler.json`と任意のJSONファイルに同じユーザーの設定があった場合、JSONファイルが優先されます。
+
+```json
+{
+  "user_id": "",
+  "welcome": "",
+  "bye": ""
+}
+```
+
+* `user_id` : ユーザーのIDを文字列で指定します。
+* `welcome` : 入室時メッセージを指定します。空の場合、メッセージは送信されません。デフォルトは空です。メッセージの特殊書式については[特殊書式](expressions_ja)を参照してください。
+* `bye` : 退室時メッセージを指定します。空の場合、メッセージは送信されません。デフォルトは空です。メッセージの特殊書式については[特殊書式](expressions_ja)を参照してください。
+
+
+
 ## `WhereCommand`プラグイン
 
 ```
