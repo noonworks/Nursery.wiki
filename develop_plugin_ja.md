@@ -228,9 +228,156 @@ public bool Execute(IBot bot, IMessage message) {
 
 
 
-## 3. ヘルパークラス
+## 3. スケジュール
 
-### 3-1. `AbstractMentionKeywordCommand`クラス
+### 3-1. スケジュールの概要
+
+スケジュールは、メッセージの受信とは異なるタイミングで実行可能な処理です。スケジュールを使うと以下のような機能を実現できます。
+
+* Nurseryの状態やDiscordの状態を監視し、状態が変化したら何かをする。
+* 特定の日時に何かをする。
+
+### 3-2. スケジュールタスクとタイマーの概要
+
+* **スケジュールタスク**は、条件と処理内容を持ったオブジェクトです。
+* Nurseryのbotは、**スケジュールタスクのリスト**を持っています。
+* Nurseryのbotは、100ミリ秒ごとに起動する**タイマー**を持っています。
+* タイマーが起動すると、リスト内の**スケジュールタスク**が順に起動されます。
+* スケジュールタスクはその中で任意の処理を行います。
+
+### 3-3. スケジュールタスクの登録
+
+プラグインからは、`IBot`もしくは`IPluginManager`の`AddSchedule`メソッドを使用して、botにスケジュールタスクを登録します。
+
+```cs
+public interface IBot {
+    void AddSchedule(IScheduledTask schedule);
+}
+public interface IPluginManager {
+    void AddSchedule(IScheduledTask schedule);
+}
+```
+
+### 3-4. `IScheduledTask`インターフェース
+
+スケジュールタスクが最低限備えなくてはならないインターフェースです。
+
+```cs
+public interface IScheduledTask {
+    string Name { get; }
+    bool Finished { get; }
+    IScheduledTask[] Execute(IBot bot);
+}
+```
+
+* `Name`プロパティ : スケジュールタスクに任意の名前をつけます。識別のために使用します。
+* `Finished`プロパティ : スケジュールタスクが完了したかどうかを示します。
+  * `Finished`が`true`のものは、スケジュールタスクのリストから消去されます。
+  * `Finished`が`false`のものは、たとえ処理が実行されたとしても、リストに残り続けます。
+* `Execute`メソッド : タイマーから呼ばれるメソッドです。
+  * 引数にはbotのインスタンスが渡されます。
+  * 戻り値は「新しく登録するスケジュールタスクの配列」です。
+    * スケジュールタスク内で新しいスケジュールタスクを生成し、それを登録したい場合に使います。
+    * **スケジュールタスク内では`IBot`の`AddSchedule`メソッドを使用しないでください。**
+    * 空の配列もしくは`null`の場合、新しいスケジュールタスクを追加しません。
+
+### 3-5. `Nursery.Plugins.Schedules.ScheduledTaskBase`クラス
+
+スケジュールタスクでよく使う機能を実装したヘルパー抽象クラスです。
+
+* `Execute`メソッドを`Check`と`DoExecute`に分割し、条件と処理を分けて記述できるようにしている
+* `Check`で現在日時を使用できるようにしている
+* botのメッセージ送信に使えるヘルパーメソッド`Send`を実装している
+
+一般的なスケジュールタスクは、`IScheduledTask`インターフェースをそのまま実装するより、このヘルパークラスを継承した方が簡単に作成できます。
+
+### 3-5-1. 継承後に実装する必要のあるメソッド
+
+```cs
+public abstract class ScheduledTaskBase : IScheduledTask {
+    public ScheduledTaskBase(string Name);
+    abstract protected bool DoCheck(IBot bot);
+    abstract protected IScheduledTask[] DoExecute(IBot bot);
+}
+```
+
+実装例としては`Nursery.BasicPlugins.WelcomeTask`を参考にしてください。
+
+#### 3-5-1-1. `ScheduledTaskBase`（コンストラクタ）
+
+サブクラスからこのクラスのコンストラクタを呼ぶようにしてください。
+
+```cs
+public class SampleTask : ScheduledTaskBase {
+    public SampleTask(): base("MyPlugin.SampleTask") {}
+}
+```
+
+#### 3-5-1-2. `DoCheck`メソッド
+
+* スケジュールタスクを実行するか判定するメソッドです。
+* 引数にはbotのインスタンスが渡されます。
+* 戻り値には`DoExecute`を実行するかどうかを返します。`true`の場合は実行します。`false`の場合実行しません。
+
+#### 3-5-1-3. `DoExecute`メソッド
+
+* スケジュールタスクの主な処理を行うメソッドです。
+* 引数にはbotのインスタンスが渡されます。
+* 戻り値は「新しく登録するスケジュールタスクの配列」です。
+  * スケジュールタスク内で新しいスケジュールタスクを生成し、それを登録したい場合に使います。
+  * **スケジュールタスク内では`IBot`の`AddSchedule`メソッドを使用しないでください。**
+  * 空の配列もしくは`null`の場合、新しいスケジュールタスクを追加しません。
+
+### 3-5-2. その他のヘルパーメソッドとメンバ変数
+
+```cs
+public abstract class ScheduledTaskBase : IScheduledTask {
+    protected DateTime CheckedAt { get; set; }
+    protected void Send(ScheduledMessage[] Messages, IBot bot);
+}
+```
+
+#### 3-5-2-1. メンバ変数`CheckedAt`
+
+`Check`メソッドが呼び出された日時≒`Execute`メソッドが呼び出された日時が保存されています。
+
+#### 3-5-2-2. `Send`メソッド
+
+* 「botによるDiscordへのメッセージ送信」もしくは「botによる棒読みちゃんへの読み上げメッセージ送信」を行うメソッドです。
+* `DoExecute`の処理中に呼び出すことができます。
+* 送信するメッセージは`ScheduledMessage`クラスのインスタンスで指定します。
+
+```cs
+public class ScheduledMessage {
+    public ScheduledMessageType Type = ScheduledMessageType.DoNothing;
+    public string Content = "";
+    public string[] TextChannelIds = new string[] { };
+    public bool CutIfTooLong = true;
+}
+public enum ScheduledMessageType {
+    DoNothing,
+    SendMessage,
+    Talk,
+}
+```
+
+* `ScheduledMessageType` : メッセージの種類を指定します。
+  * `ScheduledMessageType.DoNothing` : メッセージを送りません。
+  * `ScheduledMessageType.SendMessage` : Discordへメッセージを送信します。
+  * `ScheduledMessageType.Talk` : 棒読みちゃんへ音読メッセージを送信します。
+* `Content` : メッセージのテキストを指定します。[特殊書式](expressions_ja)が使用できます。
+  * 特殊書式の変換処理は`Send`メソッド内で行われるので、事前に変換する必要はありません。
+* `TextChannelIds` : Discordへメッセージを送信する場合、送信先のテキストチャンネルのIDを`string[]`で指定します。
+  * `null`もしくは空の配列の場合、デフォルトのテキストチャンネルに送信されます。
+* `CutIfTooLong` : Discordへメッセージを送信する場合で、テキストが長すぎたとき（2000文字を超えたとき）の処理を指定します。
+  * `true`の場合、最大文字数から溢れたメッセージを削除します。
+  * `false`の場合、メッセージを複数に分けてすべて送信します。
+
+
+
+## 4. ヘルパークラス
+
+### 4-1. `AbstractMentionKeywordCommand`クラス
 
 * コマンドプラグインによくある、`@nursery-bot keyword`形式のメンションとキーワードの判定を簡単に行うヘルパークラスです。
 * 継承して使います。
@@ -266,36 +413,36 @@ namespace MyPlugin.SamplePlugins {
 }
 ```
 
-#### 3-1-1. コンストラクタ
+#### 4-1-1. コンストラクタ
 
 ベースクラスのコンストラクタに、文字列の配列でキーワード一覧を渡します。
 
-#### 3-1-2. `bool DoExecute(int keywordIndex, IBot bot, IMessage message)`
+#### 4-1-2. `bool DoExecute(int keywordIndex, IBot bot, IMessage message)`
 
 * ベースクラスの`Execute`から呼ばれます。
 * メンションになっていない場合や、キーワードが含まれていなかった場合、`DoExecute`は呼ばれません。
 * `int keywordIndex`は、コンストラクタで渡したキーワードの配列のうち、マッチしたもののインデックスです。
 * それ以外は通常の`Execute`と同様に実装します。
 
-### 3-2. `Nursery.Utility.IJSWrapper`
+### 4-2. `Nursery.Utility.IJSWrapper`
 
 * 文字列をJavaScriptとして実行するためのヘルパークラスのインターフェースです。
 * その実装として、現時点では[Jint](https://github.com/sebastienros/jint)を使った`JintWrapper`が存在します。
 * 実際の使用例としては、`SoundEffectPlugin`や`UserDefinedPlugin`を参照してください。
 
-### 3-3. `Nursery.Utility.Logger`
+### 4-3. `Nursery.Utility.Logger`
 
 * ログを表示するためのユーティリティです。
 * 通常のログ`Log`と、デバッグログ`DebugLog`が用意されています。
 * 現時点では、ログはただコンソール画面に表示されるだけです。
 
-### 3-4. その他
+### 4-4. その他
 
 `Nursery.PluginInterface`と`Nursery.Utility`のコードを参照してください。
 
 
 
-## 4. 国際化
+## 5. 国際化
 
 まず[翻訳について](locale_ja)を一読し、Nurseryでの翻訳の扱いを理解しておいてください。
 
@@ -303,23 +450,23 @@ namespace MyPlugin.SamplePlugins {
 * コマンドのヘルプやBotのメッセージは、国際化対応を行うのが好ましいでしょう。
 * ログに表示するメッセージはほとんどの場合ユーザーの目に触れないので、国際化対応する必要性は高くありません。エラーメッセージを翻訳すればユーザーのトラブル解決の手助けにはなるでしょう。
 
-### 4-1. 翻訳ファイルの単位について
+### 5-1. 翻訳ファイルの単位について
 
 Nurseryはプラグインシステムを導入しており、プラグインのdllを使う・使わないはユーザーに任せられています。そのため、複数のdll用の翻訳データをひとつのファイルにするのは都合がよくありません。
 
 基本的に、dllファイル1つにつき`.mo`ファイルが1つになるようにしましょう。
 
-### 4-2. NGettextの導入
+### 5-2. NGettextの導入
 
 国際化対応を行う場合、自作プラグインのプロジェクトに[NGettext](https://github.com/neris/NGettext)を追加します。NuGetで、Nursery本体が使っているNGettextと同じバージョンをインストールしてください。
 
-### 4-3. `T.cs`のコピー
+### 5-3. `T.cs`のコピー
 
 * `Nursery.Utility`プロジェクト内の`T.cs`を、自作プラグインのプロジェクトにコピーします。
 * 名前空間を修正します。
 * `DEFAULT_NAME`の値を変更します。これは`.mo`ファイルの名前になるので、自作プラグインのdllと同じ名前にするといいでしょう。
 
-### 4-4. 翻訳する文字列に関数を適用する
+### 5-4. 翻訳する文字列に関数を適用する
 
 ソースコード中の文字列の中から、翻訳する必要のある文字列を探し、関数を適用していきます。
 
@@ -333,15 +480,15 @@ string jp_text = "何らかの文章。";
 string jp_text = T._("Some text.");
 ```
 
-### 4-5. 翻訳ファイルを作成・編集・ビルドする
+### 5-5. 翻訳ファイルを作成・編集・ビルドする
 
 ソースコードからpoファイルを作成します。（poファイルの作成・編集手順はpoファイル編集ソフトによって異なります。各自その解説を読んでください。）
 
-### 4-6. ビルドしたmoファイルを配置して実行
+### 5-6. ビルドしたmoファイルを配置して実行
 
 ビルドしたmoファイルは、実行ファイルのフォルダ内の`locale\ja_JP\LC_MESSAGES`に配置してください。
 
-### 4-7. ファイルの配布
+### 5-7. ファイルの配布
 
 * プラグインを配布する場合は、moファイルも一緒に配布してください。
 * ユーザーがシステムメッセージをカスタマイズできるよう、poファイル（もしくはpotファイル）も配布するといいでしょう。
