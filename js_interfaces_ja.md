@@ -21,6 +21,12 @@ public interface IBot {
     string Nickname { get; } // Botのニックネーム
     string Username { get; } // Botのユーザーネーム
     string[] RoleIdStrings { get; } // Botが所属している役割のIDの配列
+    string[] TextChannelIdStrings { get; } { get; } // Botが参加しているテキストチャンネルのIDの配列
+    string VoiceChannelIdString { get; } // Botが参加しているボイスチャンネルのID
+    string[] GetUserIdsInVoiceChannel(); // ボイスチャンネルに参加しているユーザーのIDの配列
+    string GetUserName(string UserId); // ユーザー名を取得するメソッド
+    string GetNickName(string UserId); // ユーザーのニックネームを取得するメソッド
+                                       //（ニックネーム未設定の場合、ユーザー名が返される）
 }
 
 // Discordに投稿されたメッセージ
