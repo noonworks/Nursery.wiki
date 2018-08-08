@@ -1,6 +1,6 @@
 # UserDefinedFilterプラグイン
 
-UserDefinedFilterプラグインは、ユーザーが自分でパターンを定義して文字の置換を行えるプラグインです。
+UserDefinedFilterプラグインは、ユーザーが自分でパターンを定義して文字の置換およびBotからのメッセージ送信を行えるプラグインです。
 
 
 
@@ -142,13 +142,17 @@ Nurseryを起動し、ボイスチャンネルに入室させてから、以下�
 {
   "type": "string",
   "pattern": "pattern-string",
-  "replace_to": "replace-string"
+  "replace_to": "replace-string",
+  "send_message": "send_message-string"
 }
 ```
 
 * `type` : `"string"` を指定します。
 * `pattern` : 置換する文字列を指定します。
 * `replace_to` : `pattern`にマッチした文字列を、ここで指定した文字列に置き換えて読み上げます。`""`を指定すると文字の削除になります。
+* `send_message` : `pattern`にマッチした場合、ここで指定した文字列をBotからDiscordに送信します。
+  * メッセージには[特殊書式](expressions_ja)が使用できます。
+  * `""`を指定した場合、メッセージは送信されません。
 
 ### 5-2. regexタイプ（上級者向け）
 
@@ -158,13 +162,17 @@ Nurseryを起動し、ボイスチャンネルに入室させてから、以下�
 {
   "type": "regex",
   "pattern": "regex-string",
-  "replace_to": "replace-string"
+  "replace_to": "replace-string",
+  "send_message": "send_message-string"
 }
 ```
 
 * `type` : `"regex"` を指定します。
 * `pattern` : 置換する正規表現を指定します。例えば、`/[0-9]/`にマッチさせたい場合は`[0-9]`と記述します。使用できる正規表現は[.NET の正規表現](https://docs.microsoft.com/ja-jp/dotnet/standard/base-types/regular-expressions)に準拠します。
 * `replace_to` : `pattern`にマッチした文字列を、ここで指定した文字列に置き換えて読み上げます。`""`を指定すると文字の削除になります。
+* `send_message` : `pattern`にマッチした場合、ここで指定した文字列をBotからDiscordに送信します。
+  * メッセージには[特殊書式](expressions_ja)が使用できます。
+  * `""`を指定した場合、メッセージは送信されません。
 
 ### 5-3. functionタイプ（上級者向け）
 
@@ -189,7 +197,11 @@ function function_name(obj) {
 }
 ```
 
-* 関数は、`IJSArgument`型の引数1つを受け取り、String型の結果を返します。
+* 関数は、`IJSArgument`型の引数1つを受け取り、`string`もしくは`string[2]`の結果を返します。
+  * `string`を返した場合、元のメッセージ全体が、返された文字列に置き換えられます。
+  * `string[2]`をを返した場合、
+    * 元のメッセージ全体が、返された配列の1つ目の文字列に置き換えられます。
+    * 返された配列の2つ目の文字列を、BotからDiscordに送信します。メッセージには[特殊書式](expressions_ja)が使用できます。
 * nullを返すと「マッチしなかった」扱いとなります。
 * `IJSArgument`型およびそのメンバの型については[JavaScriptから使用可能なインターフェース](js_interfaces_ja)を参照してください。
 
@@ -205,6 +217,15 @@ function nenasai(obj) {
 }
 ```
 
+```js
+// 鈴木さんに対する「寝なさい」「寝ろ」といった文章を含むメッセージに、Botが同調する
+function nenasai(obj) {
+  if (/鈴木.*[ね寝](ろ|(なさい))/.test(obj.Message.Content)) {
+    return [obj.Message.Content, '${reply} 私もそう思います。'];
+  }
+  return null;
+}
+```
 
 
 ## 6. プラグインの無効化
