@@ -149,7 +149,8 @@ Nurseryを起動し、ボイスチャンネルに入室させてから、以下�
 
 * `type` : `"string"` を指定します。
 * `pattern` : 置換する文字列を指定します。
-* `replace_to` : `pattern`にマッチした文字列を、ここで指定した文字列に置き換えて読み上げます。`""`を指定すると文字の削除になります。
+* `replace_to` : `pattern`にマッチした文字列を、ここで指定した文字列に置き換えて読み上げます。
+  * `""`を指定すると文字の削除になります。
 * `send_message` : `pattern`にマッチした場合、ここで指定した文字列をBotからDiscordに送信します。
   * メッセージには[特殊書式](expressions_ja)が使用できます。
   * `""`を指定した場合、メッセージは送信されません。
@@ -169,10 +170,13 @@ Nurseryを起動し、ボイスチャンネルに入室させてから、以下�
 
 * `type` : `"regex"` を指定します。
 * `pattern` : 置換する正規表現を指定します。例えば、`/[0-9]/`にマッチさせたい場合は`[0-9]`と記述します。使用できる正規表現は[.NET の正規表現](https://docs.microsoft.com/ja-jp/dotnet/standard/base-types/regular-expressions)に準拠します。
-* `replace_to` : `pattern`にマッチした文字列を、ここで指定した文字列に置き換えて読み上げます。`""`を指定すると文字の削除になります。
+* `replace_to` : `pattern`にマッチした文字列を、ここで指定した文字列に置き換えて読み上げます。
+  * `""`を指定すると文字の削除になります。
+  * [正規表現での置換](https://docs.microsoft.com/ja-jp/dotnet/standard/base-types/substitutions-in-regular-expressions)に準拠した置換要素を使用することができます。
 * `send_message` : `pattern`にマッチした場合、ここで指定した文字列をBotからDiscordに送信します。
   * メッセージには[特殊書式](expressions_ja)が使用できます。
   * `""`を指定した場合、メッセージは送信されません。
+  * [正規表現での置換](https://docs.microsoft.com/ja-jp/dotnet/standard/base-types/substitutions-in-regular-expressions)に準拠した置換要素を使用することができます。
 
 ### 5-3. functionタイプ（上級者向け）
 
