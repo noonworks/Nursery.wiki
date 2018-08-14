@@ -12,6 +12,7 @@
 * その他
   * [翻訳について](locale_ja)
   * [特殊書式](expressions_ja)
+  * [DateTimeMatcher](datetimematcher_ja)
   * [JavaScriptから使用可能なインターフェース](js_interfaces_ja)
 * [開発者向け情報](develop_ja)
   * [ソースからのビルド](build_ja)
