@@ -120,3 +120,26 @@ ${default} se clap
 ```
 【アナウンス】noonworksさんが入室しました。 se clap
 ```
+
+
+
+## カウント、インターバル
+
+一部の場面でのみ使用できます。
+
+* `${count}` : 回数を表す数値に置き換わります。
+* `${total_count}` : 合計回数を表す数値に置き換わります。
+* `${interval}` : 間隔を表す数値に置き換わります。
+* `${count_x_interval}` : 回数×間隔の計算結果の数値に置き換わります。
+* `${total_count_x_interval}` : 合計回数×間隔の計算結果の数値に置き換わります。
+
+使用できる場面は以下の通りです。
+
+* `UserDefinedScheduler`プラグインのメッセージ送信および音声読み上げ。
+  * `${count}`は、スケジュールの実行回数を表します。
+    * botが`Leave`コマンドなどで退室した場合、0にリセットされます。
+    * `UserDefinedSchedulerReloadCommand`などでスケジュールが再読み込みされた場合、0にリセットされます。
+  * `${total_count}`は、スケジュールが読み込まれてからの合計実行回数を表します。
+    * `UserDefinedSchedulerReloadCommand`などでスケジュールが再読み込みされた場合、0にリセットされます。
+  * `${interval}`は、スケジュールの条件に間隔条件が1つ存在する場合にのみ、使用できます。
+    * その値を利用する`${count_x_interval}`および`${total_count_x_interval}`も同様です。

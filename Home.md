@@ -8,6 +8,7 @@
   * [標準プラグイン](basicplugins_ja)
   * [SoundEffectプラグイン](soundeffect_ja)
   * [UserDefinedFilterプラグイン](userdefinedfilter_ja)
+  * [UserDefinedSchedulerプラグイン](userdefinedscheduler_ja)
 * その他
   * [翻訳について](locale_ja)
   * [特殊書式](expressions_ja)
