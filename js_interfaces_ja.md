@@ -63,3 +63,44 @@ public class ReplaceResult {
     public ReplaceResult(string Result, string[] SoundNames);
 }
 ```
+
+
+
+## UserDefinedSchedulerプラグイン
+
+```cs
+// JavaScript関数に渡される引数
+public class JSScheduleArgument {
+    public IBot Bot { get; } // Botの情報
+    public IJSScheduler Scheduler { get; } // スケジュールの情報
+}
+
+// スケジュールの情報
+public interface IJSScheduler {
+    DateTime CheckedAt { get; } // 直近でスケジュールの条件がチェックされた日時
+                                // （条件が成立したかどうかは問わない）
+    DateTime LastExecute { get; } // 直近でスケジュールが実行された日時
+    string AdditionalData { get; set; } // JS関数が任意に使用可能なデータ領域（初期値はnull）
+    long TotalCount { get; } // スケジュールの合計実行回数（設定再読み込みでリセットされる）
+    long Count { get; } // スケジュールの実行回数（Botの退室でリセットされる）
+    long Interval { get; } // スケジュールの条件に間隔条件が1つ存在するとき、その間隔（分）
+}
+
+// スケジュール処理の結果
+public class ScheduledMessage {
+    public ScheduledMessageType Type; // スケジュール処理の結果の種類
+    public string Content; // 本文
+    public string[] TextChannelIds; // 送信先テキストチャンネルのIDの配列
+                                    // （Discordへのメッセージ送信の場合のみ）
+    public bool CutIfTooLong = true; // 本文が長すぎた場合に溢れた分をカットするか
+                                     // falseの場合、カットせず2つ以上のメッセージに分ける
+                                     // （Discordへのメッセージ送信の場合のみ）
+    public ScheduledMessage Clone(); // このインスタンスのクローンを作成するメソッド
+}
+
+// スケジュール処理の結果の種類
+public enum ScheduledMessageType {
+    SendMessage, // Discordへのメッセージ送信
+    Talk, // 棒読みちゃんでの文章読み上げ
+}
+```
