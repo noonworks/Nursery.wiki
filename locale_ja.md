@@ -37,7 +37,19 @@ poファイルを編集するためのツールとして、[Poedit](https://poed
 
 ### 3-2. poファイルのダウンロード
 
-poファイルは[Nurseryのソースコード](https://github.com/noonworks/Nursery)の`locale`ディレクトリにあります。cloneするかzipをダウンロードして解凍してください。
+poファイルは[Nurseryのソースコード](https://github.com/noonworks/Nursery)の`locale`ディレクトリにあります。cloneするか[zipファイルをダウンロード](https://github.com/noonworks/Nursery/archive/master.zip)して解凍してください。
+
+#### 3-2-1. zipファイルのダウンロード方法
+
+* [zipファイルをダウンロード](https://github.com/noonworks/Nursery/archive/master.zip)
+
+上記のリンクが使えない場合、以下の手順でダウンロードしてください。
+
+1. [Nurseryのソースコード](https://github.com/noonworks/Nursery)のページを開きます。
+2. [Clone or download] のボタンを押します。
+3. [Download ZIP] のボタンを押します。
+
+![Clone or download ボタンは画面の右端の緑色のボタンです](img/download_zip.png)
 
 ### 3-3. poファイルの編集
 
