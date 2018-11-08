@@ -182,17 +182,22 @@ Nurseryを起動し、ボイスチャンネルに入室させてから、以下�
 
 JavaScriptの関数で指定するユーザー定義フィルタ設定です。
 
+* 関数は`pattern`もしくは`function_file`のどちらかで指定します。
+* 関数が長い場合、`function_file`を使った方が管理が楽になります。
+
 ```json
 {
   "type": "function",
   "pattern": "function-string",
+  "function_file": "function-file-path",
   "function_name": "function-name"
 }
 ```
 
 * `type` : `"function"` を指定します。
-* `pattern` : JavaScriptコードを文字列で指定します。エスケープを忘れないよう注意してください。関数の仕様は後述します。
-* `function_name` : 関数名を文字列で指定します。`pattern`で指定したJavaScriptコードのうち、ここで指定した関数が呼ばれます。
+* `pattern` : JavaScriptコードを文字列で指定します。エスケープを忘れないよう注意してください。関数の仕様は後述します。`function_file`が指定されていた場合、`pattern`は無視されます。
+* `function_file` : JavaScriptコードの記述されたファイルのパスを文字列で指定します。関数の仕様は後述します。
+* `function_name` : 関数名を文字列で指定します。`pattern`もしくは`function_file`で指定したJavaScriptコードのうち、ここで指定した関数が呼ばれます。
 
 ```js
 function function_name(obj) {
@@ -211,6 +216,20 @@ function function_name(obj) {
 
 #### JavaScript関数の例
 
+設定ファイルと関数ファイルのセットを`filters`フォルダに保存します。
+
+* 設定ファイル `nenasai.json`
+
+```json
+{
+  "type": "function",
+  "function_file": "nenasai.js",
+  "function_name": "nenasai"
+}
+```
+
+* 関数ファイル `nenasai.js`
+
 ```js
 // 田中さんと山田さんに対する「寝なさい」「寝ろ」といった文章を含むメッセージを、ロボットの声で再生するよう変換する関数
 function nenasai(obj) {
@@ -220,6 +239,8 @@ function nenasai(obj) {
   return null;
 }
 ```
+
+* 関数ファイル `nenasai.js` の別バージョン
 
 ```js
 // 鈴木さんに対する「寝なさい」「寝ろ」といった文章を含むメッセージに、Botが同調する

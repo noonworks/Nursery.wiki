@@ -253,18 +253,22 @@ UserDefinedSchedulerプラグインは、ユーザーが自分で定義したス
 
 * JavaScriptの関数を使って条件を記述します。
 * Botがボイスチャットに入室している間のみ起動します。
+* 関数は`function_str`もしくは`function_file`のどちらかで指定します。
+* 関数が長い場合、`function_file`を使った方が管理が楽になります。
 
 ```json
     {
       "type": "function",
       "function_str": "",
+      "function_file": "",
       "function_name": ""
     }
 ```
 
 * `type` : `"function"`を指定します。
-* `function_str` : JavaScriptコードを文字列で指定します。エスケープを忘れないよう注意してください。関数の仕様は後述します。
-* `function_name` : 関数名を文字列で指定します。`function_str`で指定したJavaScriptコードのうち、ここで指定した関数が呼ばれます。
+* `function_str` : JavaScriptコードを文字列で指定します。エスケープを忘れないよう注意してください。関数の仕様は後述します。`function_file`が指定されていた場合、`function_str`は無視されます。
+* `function_file` : JavaScriptコードの記述されたファイルのパスを文字列で指定します。関数の仕様は後述します。
+* `function_name` : 関数名を文字列で指定します。`function_str`もしくは`function_file`で指定したJavaScriptコードのうち、ここで指定した関数が呼ばれます。
 
 ```js
 function function_name(obj) {
@@ -279,6 +283,33 @@ function function_name(obj) {
 * `JSScheduleArgument`型およびそのメンバの型については[JavaScriptから使用可能なインターフェース](js_interfaces_ja)を参照してください。
 
 ### 4-2-4-1. JavaScript関数の例
+
+設定ファイルと関数ファイルのセットを`schedules`フォルダに保存します。
+
+* 設定ファイル `sec30.json`
+
+```json
+{
+  "name": "sec30",
+  "conditions": [
+    {
+      "type": "function",
+      "function_name": "sec30_condition",
+      "function_file": "sec30_condition.js"
+    }
+  ],
+  "processes": [
+    // 以下の内容についてはセクション4.3.3で解説
+    {
+      "type": "function",
+      "function_name": "sec30_process",
+      "function_file": "sec30_process.js"
+    }
+  ]
+}
+```
+
+* 関数ファイル `sec30_condition.js`
 
 ```js
 // 秒針が0秒か30秒のときにスケジュールを実行するよう設定する条件関数
@@ -352,18 +383,22 @@ function sec30_condition(obj) {
 ### 4-3-3. 関数の実行
 
 * JavaScriptの関数を実行します。
+* 関数は`function_str`もしくは`function_file`のどちらかで指定します。
+* 関数が長い場合、`function_file`を使った方が管理が楽になります。
 
 ```json
     {
       "type": "function",
       "function_str": "",
+      "function_file": "",
       "function_name": ""
     }
 ```
 
 * `type` : `"function"`を指定します。
-* `function_str` : JavaScriptコードを文字列で指定します。エスケープを忘れないよう注意してください。関数の仕様は後述します。
-* `function_name` : 関数名を文字列で指定します。`function_str`で指定したJavaScriptコードのうち、ここで指定した関数が呼ばれます。
+* `function_str` : JavaScriptコードを文字列で指定します。エスケープを忘れないよう注意してください。関数の仕様は後述します。`function_file`が指定されていた場合、`function_str`は無視されます。
+* `function_file` : JavaScriptコードの記述されたファイルのパスを文字列で指定します。関数の仕様は後述します。
+* `function_name` : 関数名を文字列で指定します。`function_str`もしくは`function_file`で指定したJavaScriptコードのうち、ここで指定した関数が呼ばれます。
 
 ```js
 function function_name(obj) {
@@ -378,6 +413,14 @@ function function_name(obj) {
 * `JSScheduleArgument`型、`ScheduledMessage`型およびそのメンバの型については[JavaScriptから使用可能なインターフェース](js_interfaces_ja)を参照してください。
 
 ### 4-3-3-1. JavaScript関数の例
+
+設定ファイルと関数ファイルのセットを`schedules`フォルダに保存します。
+
+* 設定ファイル `sec30.json`
+
+セクション4.2.4で例示した`sec30.json`ファイルを参照してください。
+
+* 関数ファイル `sec30_process.js`
 
 ```js
 // sec30_conditionに対応する処理関数

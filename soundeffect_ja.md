@@ -349,17 +349,22 @@ JavaScriptの関数を使ってマッチ条件を指定することもできま�
 
 JavaScriptの関数で指定するパターン設定です。
 
+* 関数は`pattern`もしくは`function_file`のどちらかで指定します。
+* 関数が長い場合、`function_file`を使った方が管理が楽になります。
+
 ```json
     {
       "type": "function",
       "pattern": "function-string",
+      "function_file": "function-file-path",
       "function_name": "function-name"
     }
 ```
 
 * `type` : `"function"` を指定します。
-* `pattern` : JavaScriptコードを文字列で指定します。エスケープを忘れないよう注意してください。関数の仕様は後述します。
-* `function_name` : 関数名を文字列で指定します。`pattern`で指定したJavaScriptコードのうち、ここで指定した関数が呼ばれます。
+* `pattern` : JavaScriptコードを文字列で指定します。エスケープを忘れないよう注意してください。関数の仕様は後述します。`function_file`が指定されていた場合、`pattern`は無視されます。
+* `function_file` : JavaScriptコードの記述されたファイルのパスを文字列で指定します。関数の仕様は後述します。
+* `function_name` : 関数名を文字列で指定します。`pattern`もしくは`function_file`で指定したJavaScriptコードのうち、ここで指定した関数が呼ばれます。
 
 ```js
 function function_name(obj) {
@@ -373,6 +378,20 @@ function function_name(obj) {
 * `IJSArgument`型、`ReplaceResult`型およびそのメンバの型については[JavaScriptから使用可能なインターフェース](js_interfaces_ja)を参照してください。
 
 #### JavaScript関数の例
+
+設定ファイルと関数ファイルのセットを`sounds`フォルダに保存します。
+
+* 設定ファイル `dokaben_wav_func_1.json`
+
+```json
+{
+  "type": "function",
+  "function_file": "dokaben_wav_func_1.js",
+  "function_name": "dokaben_wav_func_1"
+}
+```
+
+* 関数ファイル `dokaben_wav_func_1.js`
 
 ```js
 // 「ド」「カ」「ベ」「ン」の4文字が重複せず連続して出現する（間に空白があるのは許容する）文字列に反応し、beep音声を鳴らす関数
