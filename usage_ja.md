@@ -95,6 +95,17 @@ botがDiscordにログインすると、Discordのアプリ上でbotが「Nurser
 * [Windows 7 SP1 と Windows Server 2008 R2 に .NET Framework をインストールする](https://docs.microsoft.com/ja-jp/dotnet/framework/install/on-windows-7)
 
 
+### 2-7. 「ファイルまたはアセンブリ Bass.Net, Version=～ が読み込めませんでした」
+
+![](img/error_bass_net_version.png)
+
+BASS.NETのファイルが読み込めていない場合に起こります。
+
+* BASS.NETのファイルを正しくコピーしているか確認します。
+* [バージョンアップ方法](update_ja)の「2-2. BASS および BASS.NET のバージョン確認」を参照し、BASS および BASS.NETの更新が必要でないかを確認します。
+
+
+
 
 ## 3. 呼び出し・退室
 
