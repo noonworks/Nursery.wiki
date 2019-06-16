@@ -83,7 +83,12 @@ Nurseryではまず、棒読みちゃんの音声を「スピーカーのフリ�
 
 ## 営利目的での利用について
 
-後述の権利表記にある通り、Nursery内部で使用している[BASS audio library](https://www.un4seen.com/)および[BASS.NET](http://bass.radio42.com/)は非営利目的での利用に限り無償提供されています。そのため、Nurseryを営利目的で利用することはできません。
+* Nursery本体およびNursery付属のプラグインは、営利／非営利目的を問わず、無料で利用できます。（Nursery 0.4.2 以前を除く。後述）
+* Nurseryから[棒読みちゃん](http://chi.usamimi.info/Program/Application/BouyomiChan/)、[NETDUETTO](https://www.netduetto.net/)、もしくはその他のソフトウェアを利用する場合は、それらのソフトウェアの利用規約が適用されます。各ソフトウェアの利用規約をご確認ください。
+
+### Nursery 0.4.2 以前について
+
+Nursery 0.4.2 以前において、内部で使用している[BASS audio library](https://www.un4seen.com/)および[BASS.NET](http://bass.radio42.com/)は、非営利目的での利用に限り無償提供されています。そのため、Nursery 0.4.2 以前を営利目的で利用することはできません。
 
 
 ## 権利表記
