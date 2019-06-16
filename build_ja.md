@@ -11,7 +11,7 @@
 
 ## 2. ビルド前の準備
 
-* `bass.dll`と`BASS.NET.dll`を`libs`フォルダにコピーしておく。入手方法は[インストールのページ](install_ja)を参照。
+* ビルドしようとしているNurseryがバージョン0.4.2以前の場合は、`bass.dll`と`BASS.NET.dll`を`libs`フォルダにコピーしておく。入手方法は[インストールのページ](install_ja)を参照。**0.5.0以降では必要ない。**
 * `locale\build.cmd`を実行し、日本語のmoファイルを生成しておく。
 * `dist_files\config.default.json`をコピーし、ソリューションのルートフォルダ（`Nursery.sln`のあるフォルダ）に`config.debug.json`を作成する。
 * `config.debug.json`に、動作確認に使うBotのトークンを記入しておく。

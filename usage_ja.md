@@ -101,6 +101,7 @@ botがDiscordにログインすると、Discordのアプリ上でbotが「Nurser
 
 BASS.NETのファイルが読み込めていない場合に起こります。
 
+* **Nursery 0.5.0以降では、BASSは必要ありません。** 最新バージョンのNurseryを使っているか確認します。
 * BASS.NETのファイルを正しくコピーしているか確認します。
 * [バージョンアップ方法](update_ja)の「2-2. BASS および BASS.NET のバージョン確認」を参照し、BASS および BASS.NETの更新が必要でないかを確認します。
 
