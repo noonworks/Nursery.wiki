@@ -23,14 +23,9 @@
 * opus.dll : バージョン opusfile-0.7-win32（※最新版だと動作しない模様）
 * libsodium.dll : バージョン libsodium-1.0.16-msvc
 
-以下のライブラリは、NuGetからインストールすると依存関係として本来不要なバイナリがインストールされてしまうので、ターゲットを修正してビルドし直したバイナリをlibsフォルダに同梱している。
+~~以下のライブラリは、NuGetからインストールすると依存関係として本来不要なバイナリがインストールされてしまうので、ターゲットを修正してビルドし直したバイナリをlibsフォルダに同梱している。~~
 
-* CommandLine.dll : [Command Line Parser Library master 67f77e12](https://github.com/commandlineparser/commandline/commit/67f77e1232a1db6e11d0fa528726e35d307dd63f)をターゲット .NET Framework 4.6.1 でビルドしたバイナリ
-* Discord.Net.Commands.dll ～ Discord.Net.WebSocket.dll : [Discord.Net 1.0.2](https://github.com/RogueException/Discord.Net/tree/1.0.2)をターゲット .NET Framework 4.6.1 用に修正してビルドしたバイナリ
-* System.Collections.Immutable.dll : Discord.Net.Commands.dllの依存ファイル
-* System.Interactive.Async.dll : Discord.Net.Commands.dllの依存ファイル
-* [WebSocket4Net.dll](https://github.com/kerryjiang/WebSocket4Net) : Discord.Net.Providers.WS4Net.dllの依存ファイル
-* Newtonsoft.Json.dll : [Newtonsoft.Json master 6f8f0da](https://github.com/JamesNK/Newtonsoft.Json/commit/6f8f0dad8bcf304820d73507f36c565b56340647)をターゲット .NET Framework 4.6.1 でビルドしたバイナリ
+バージョン0.6.0以降、NuGetを使うようにした。（管理がめんどうになったので……）
 
 
 
