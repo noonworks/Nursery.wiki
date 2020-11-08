@@ -2,6 +2,7 @@
 
 * [はじめに](README_ja)
 * [インストール](install_ja)
+  * [ファイル一覧](files_ja)
   * [バージョンアップ](update_ja)
 * [基本的な使い方](usage_ja)
 * [プラグインの詳細](plugins_ja)
